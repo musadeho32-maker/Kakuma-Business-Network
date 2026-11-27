@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-RBN | Kakuma Refugee Business Network</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top SDG & Demo Quick-Switch Bar -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="sdg-pills">
+        <span class="sdg-badge sdg-8">SDG 8: Decent Work</span>
+        <span class="sdg-badge sdg-10">SDG 10: Reduced Inequalities</span>
+        <span class="sdg-badge sdg-17">SDG 17: Partnerships</span>
+      </div>
+      <div class="demo-switcher">
+        <span class="demo-label">Competition Demo Switch:</span>
+        <button class="btn-chip" onclick="App.quickLogin('admin@krbn.org')">Admin</button>
+        <button class="btn-chip" onclick="App.quickLogin('amina@kakumacrafts.co.ke')">Business Owner</button>
+        <button class="btn-chip" onclick="App.quickLogin('supply@turkanawholesale.co.ke')">Supplier</button>
+        <button class="btn-chip" onclick="App.quickLogin('david@customer.co.ke')">Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" data-route="home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F2C59"/>
+          <circle cx="14" cy="20" r="6" stroke="#16A34A" stroke-width="3"/>
+          <circle cx="26" cy="20" r="6" stroke="#F97316" stroke-width="3"/>
+          <path d="M18 16L22 24" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">K-RBN</span>
+          <span class="brand-subtitle">Kakuma Business Network</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#marketplace" class="nav-link" data-route="marketplace">Marketplace</a>
+        <a href="#directory" class="nav-link" data-route="directory">Businesses & Network</a>
+        <a href="#suppliers" class="nav-link" data-route="suppliers">Wholesale & Suppliers</a>
+        <a href="#impact" class="nav-link" data-route="impact">Inclusion Impact</a>
+      </nav>
+
+      <div class="nav-auth-actions" id="navAuthActions">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Viewport -->
+  <main id="appRoot">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Turkana County • Kakuma & Kalobeyei Ecosystem</span>
+            <h1>Connecting Kakuma Businesses to Bigger Markets.</h1>
+            <p class="hero-tagline">"From Kakuma to the World – Connecting Businesses, Creating Opportunities."</p>
+            <p class="hero-description">
+              A unified digital marketplace and B2B ecosystem empowering refugee-owned and host-community enterprises in Kakuma Refugee Camp, Kalobeyei Settlement, and Kakuma Town to reach wider buyers, source reliable wholesale inventory, and build lasting commercial partnerships.
+            </p>
+
+            <form id="heroSearchForm" class="hero-search-bar">
+              <input type="text" id="heroSearchInput" placeholder="Search products, tailoring, solar gear, wholesale grains..." aria-label="Search products and businesses" />
+              <select id="heroCategorySelect" aria-label="Select category">
+                <option value="ALL">All Categories</option>
+              </select>
+              <button type="submit" class="btn btn-orange">Search</button>
+            </form>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-green btn-lg" onclick="App.navigate('marketplace')">Explore Marketplace</button>
+              <button class="btn btn-outline-light btn-lg" onclick="App.openAuthModal('register')">Register Your Business</button>
+            </div>
+          </div>
+
+          <div class="hero-stats-card">
+            <h3>Live Ecosystem Pulse</h3>
+            <div class="pulse-grid" id="homeStatsGrid">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="hero-highlight-box">
+              <strong>100% Inclusive Trade:</strong> Bridging entrepreneurs across Kakuma 1–4, Kalobeyei, and Kakuma Town with zero middleman barriers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="section-block bg-light">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Browse by Sector</h2>
+              <p>Discover goods and services crafted and traded across Kakuma</p>
+            </div>
+            <button class="btn btn-outline" onclick="App.navigate('marketplace')">View All Categories →</button>
+          </div>
+          <div class="categories-grid" id="homeCategoriesGrid"></div>
+        </div>
+      </div>
+
+      <!-- Featured Businesses -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Verified Local Enterprises</h2>
+              <p>Trusted refugee-owned and host-community businesses vetted by K-RBN</p>
+            </div>
+            <button class="btn btn-outline" onclick="App.navigate('directory')">Full Directory →</button>
+          </div>
+          <div class="cards-grid cols-3" id="homeFeaturedBusinesses"></div>
+        </div>
+      </div>
+
+      <!-- Popular Products -->
+      <div class="section-block bg-light">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Featured Marketplace Listings</h2>
+              <p>Direct prices in Kenyan Shillings (KES) from local entrepreneurs</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('marketplace')">Open Marketplace →</button>
+          </div>
+          <div class="cards-grid cols-4" id="homePopularProducts"></div>
+        </div>
+      </div>
+
+      <!-- SDG Alignment Section -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header centered">
+            <h2>Aligned with UN Sustainable Development Goals</h2>
+            <p>Driving measurable socio-economic self-reliance in Turkana County</p>
+          </div>
+          <div class="cards-grid cols-3">
+            <div class="sdg-card border-sdg8">
+              <div class="sdg-number bg-sdg8">SDG 8</div>
+              <h3>Decent Work & Economic Growth</h3>
+              <p>Expands market visibility beyond neighborhood boundaries, enabling small enterprises to scale revenue, formalize operations, and create local jobs.</p>
+            </div>
+            <div class="sdg-card border-sdg10">
+              <div class="sdg-number bg-sdg10">SDG 10</div>
+              <h3>Reduced Inequalities</h3>
+              <p>Provides equal digital storefront tools to both displaced entrepreneurs and host-community traders without requiring invasive personal disclosures.</p>
+            </div>
+            <div class="sdg-card border-sdg17">
+              <div class="sdg-number bg-sdg17">SDG 17</div>
+              <h3>Partnerships for the Goals</h3>
+              <p>Connects retail micro-enterprises directly with regional wholesalers, bulk distributors, NGOs, and institutional buyers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MARKETPLACE ==================== -->
+    <section id="view-marketplace" class="view-section">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Kakuma Digital Marketplace</h1>
+          <p>Shop directly from refugee and host-community businesses across Kakuma & Kalobeyei</p>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="filter-toolbar">
+          <input type="text" id="mktSearchInput" placeholder="Search product name or keyword..." />
+          <select id="mktCategoryFilter">
+            <option value="ALL">All Categories</option>
+          </select>
+          <select id="mktLocationFilter">
+            <option value="ALL">All Locations</option>
+            <option value="Kakuma 1">Kakuma 1</option>
+            <option value="Kakuma 2">Kakuma 2</option>
+            <option value="Kakuma 3">Kakuma 3</option>
+            <option value="Kakuma 4">Kakuma 4</option>
+            <option value="Kalobeyei Settlement">Kalobeyei Settlement</option>
+            <option value="Kakuma Town">Kakuma Town</option>
+          </select>
+          <select id="mktSortSelect">
+            <option value="newest">Sort: Newest First</option>
+            <option value="price-asc">Price: Low to High (KES)</option>
+            <option value="price-desc">Price: High to Low (KES)</option>
+          </select>
+          <button class="btn btn-outline" id="mktResetBtn">Reset</button>
+        </div>
+
+        <div class="results-meta" id="mktResultsMeta">Showing 0 products</div>
+        <div class="cards-grid cols-4" id="marketplaceGrid"></div>
+        <div class="pagination-bar" id="mktPagination"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BUSINESS DIRECTORY & NETWORKING ==================== -->
+    <section id="view-directory" class="view-section">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Business Directory & B2B Networking</h1>
+          <p>Discover verified enterprises, save favourites, and propose commercial partnerships</p>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="filter-toolbar">
+          <input type="text" id="dirSearchInput" placeholder="Search business name or service..." />
+          <select id="dirCategoryFilter">
+            <option value="ALL">All Sectors</option>
+          </select>
+          <select id="dirLocationFilter">
+            <option value="ALL">All Locations</option>
+            <option value="Kakuma 1">Kakuma 1</option>
+            <option value="Kakuma 2">Kakuma 2</option>
+            <option value="Kakuma 3">Kakuma 3</option>
+            <option value="Kakuma 4">Kakuma 4</option>
+            <option value="Kalobeyei Settlement">Kalobeyei Settlement</option>
+            <option value="Kakuma Town">Kakuma Town</option>
+          </select>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="dirVerifiedOnly" /> Verified Only
+          </label>
+        </div>
+
+        <div class="cards-grid cols-3" id="directoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SUPPLIERS & WHOLESALE ==================== -->
+    <section id="view-suppliers" class="view-section">
+      <div class="page-banner banner-green">
+        <div class="container">
+          <h1>Supplier & Wholesale Hub</h1>
+          <p>Bulk inventory, distributor pricing, and reliable supply chains for Kakuma retailers</p>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="filter-toolbar">
+          <input type="text" id="supSearchInput" placeholder="Search wholesale items, bulk flour, fabrics, solar..." />
+          <select id="supLocationFilter">
+            <option value="ALL">All Supply Hubs</option>
+            <option value="Kakuma Town">Kakuma Town</option>
+            <option value="Kakuma 1">Kakuma 1</option>
+            <option value="Kalobeyei Settlement">Kalobeyei Settlement</option>
+            <option value="Lodwar / Kitale Corridor">Lodwar / Kitale Corridor</option>
+          </select>
+        </div>
+
+        <div class="cards-grid cols-2" id="suppliersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ECONOMIC INCLUSION IMPACT ==================== -->
+    <section id="view-impact" class="view-section">
+      <div class="page-banner banner-blue">
+        <div class="container">
+          <h1>Economic Inclusion & Ecosystem Impact</h1>
+          <p>Real-time analytics tracking enterprise growth, B2B linkages, and community integration</p>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="kpi-row" id="impactKpiRow"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Enterprise Community Composition</h3>
+            <p class="chart-sub">Voluntarily declared business ownership distribution</p>
+            <canvas id="communityChart" width="460" height="260"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Active Listings by Business Sector</h3>
+            <p class="chart-sub">Product & service diversity across Kakuma</p>
+            <canvas id="categoryChart" width="460" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="privacy-notice-card">
+          <h4>Ethical Data & Privacy Commitment</h4>
+          <p>
+            In alignment with humanitarian protection standards, disclosure of refugee or host-community background is <strong>100% voluntary</strong>. Aggregated statistics above reflect real-time records stored locally in the platform engine without exposing sensitive personal identifiers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: USER / BUSINESS / SUPPLIER DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view-section">
+      <div class="container section-block" id="dashboardContainer">
+        <!-- Dynamically rendered based on logged-in user role -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ADMIN DASHBOARD ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="container section-block" id="adminContainer">
+        <!-- Dynamically rendered for Admin role -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">K-RBN • Kakuma Refugee Business Network</div>
+        <p class="footer-motto">"From Kakuma to the World – Connecting Businesses, Creating Opportunities."</p>
+        <p class="footer-copy">Supporting SDG 8, SDG 10, and SDG 17 across Kakuma Refugee Camp, Kalobeyei Integrated Settlement, and Kakuma Town.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul class="footer-links">
+          <li><a href="#marketplace" data-route="marketplace">Marketplace</a></li>
+          <li><a href="#directory" data-route="directory">Business Directory</a></li>
+          <li><a href="#suppliers" data-route="suppliers">Wholesale Suppliers</a></li>
+          <li><a href="#impact" data-route="impact">Inclusion Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact & Hub</h4>
+        <p>Kakuma Town Commercial Center, Turkana West</p>
+        <p>Email: support@kakumabusiness.org</p>
+        <p>Tel: +254 700 123 456</p>
+      </div>
+      <div>
+        <h4>Demo Controls</h4>
+        <p class="footer-copy">All changes persist in your browser's local storage.</p>
+        <button class="btn btn-outline-light btn-sm" onclick="App.resetDemoDatabase()">Reset Demo Data</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 Kakuma Refugee Business Network (K-RBN). Built for Inclusive Entrepreneurship.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Scripts -->
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
